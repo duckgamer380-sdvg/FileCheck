@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- WPF-компонент (class library). Автономный запуск обеспечивает проект FileCheck.Host. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>FileCheck.App</RootNamespace>
+    <AssemblyName>FileCheck.App</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\FileCheck.Core\FileCheck.Core.csproj" />
+  </ItemGroup>
+
+</Project>

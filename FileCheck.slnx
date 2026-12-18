@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/FileCheck.App/FileCheck.App.csproj" />
+    <Project Path="src/FileCheck.Core/FileCheck.Core.csproj" />
+    <Project Path="src/FileCheck.Host/FileCheck.Host.csproj" />
+  </Folder>
+</Solution>

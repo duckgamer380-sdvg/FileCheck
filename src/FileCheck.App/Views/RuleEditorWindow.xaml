@@ -1,0 +1,165 @@
+<Window x:Class="FileCheck.App.Views.RuleEditorWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Правило проверки"
+        Width="660"
+        SizeToContent="Height"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Background="#F1F4F9"
+        Foreground="#0F172A"
+        FontFamily="Segoe UI"
+        Language="ru-RU"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Локальные ресурсы окна: компонент не добавляет ресурсы в приложение хоста. -->
+                <ResourceDictionary Source="../Themes/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="EditorLabel" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="12.5"/>
+                <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                <Setter Property="VerticalAlignment" Value="Top"/>
+                <Setter Property="Margin" Value="0,9,10,0"/>
+            </Style>
+            <Style x:Key="EditorHint" TargetType="TextBlock">
+                <Setter Property="FontSize" Value="11.5"/>
+                <Setter Property="Foreground" Value="{StaticResource TextMutedBrush}"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+                <Setter Property="Margin" Value="0,4,0,0"/>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border Padding="20">
+        <StackPanel>
+            <TextBlock x:Name="HeadingText" Text="Правило проверки" FontSize="18" FontWeight="Bold"
+                       Foreground="{StaticResource TextPrimaryBrush}"/>
+            <TextBlock x:Name="SubtitleText" FontSize="12.5" Foreground="{StaticResource TextSecondaryBrush}"
+                       Margin="0,4,0,0" TextWrapping="Wrap"/>
+
+            <Border Style="{StaticResource CardBorder}" Padding="16" Margin="0,14,0,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Поле в файле -->
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Поле в файле *" Style="{StaticResource EditorLabel}"/>
+                    <StackPanel Grid.Row="0" Grid.Column="1" Margin="0,0,0,10">
+                        <TextBox x:Name="FieldNameBox" Style="{StaticResource InputTextBox}" MaxLength="200"/>
+                        <TextBlock Style="{StaticResource EditorHint}"
+                                   Text="Имя колонки CSV или элемента/атрибута XML. Для XML допустим путь: Requisites.Total или @Fd."/>
+                    </StackPanel>
+
+                    <!-- Название -->
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Название *" Style="{StaticResource EditorLabel}"/>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,0,0,10">
+                        <TextBox x:Name="TitleBox" Style="{StaticResource InputTextBox}" MaxLength="200"/>
+                        <TextBlock Style="{StaticResource EditorHint}"
+                                   Text="Понятное название поля — выводится в тексте замечаний. Если пусто, берётся имя поля."/>
+                    </StackPanel>
+
+                    <!-- Тип данных -->
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Тип данных" Style="{StaticResource EditorLabel}"/>
+                    <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,10">
+                        <ComboBox x:Name="DataTypeBox" Style="{StaticResource InputComboBox}"
+                                  SelectionChanged="DataTypeBox_SelectionChanged"/>
+                        <TextBlock x:Name="DataTypeHintText" Style="{StaticResource EditorHint}"/>
+                    </StackPanel>
+
+                    <!-- Синонимы -->
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Синонимы" Style="{StaticResource EditorLabel}"/>
+                    <StackPanel Grid.Row="3" Grid.Column="1" Margin="0,0,0,10">
+                        <TextBox x:Name="AliasesBox" Style="{StaticResource InputTextBox}" MaxLength="1000"/>
+                        <TextBlock Style="{StaticResource EditorHint}"
+                                   Text="Другие имена того же поля через «;»: ФД; НомерФД; FD. Сравнение без учёта регистра, пробелов и знаков."/>
+                    </StackPanel>
+
+                    <!-- Флаги -->
+                    <StackPanel Grid.Row="4" Grid.Column="1" Orientation="Horizontal" Margin="0,0,0,12">
+                        <CheckBox x:Name="RequiredBox" Content="Обязательное поле" FontSize="13"
+                                  Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"
+                                  ToolTip="Отсутствие или пустое значение поля — ошибка проверки"/>
+                        <CheckBox x:Name="EnabledBox" Content="Правило включено" FontSize="13" Margin="20,0,0,0"
+                                  Foreground="{StaticResource TextPrimaryBrush}" VerticalAlignment="Center"
+                                  ToolTip="Выключенное правило не участвует в проверке"/>
+                    </StackPanel>
+
+                    <!-- Длина -->
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Длина значения" Style="{StaticResource EditorLabel}"/>
+                    <StackPanel Grid.Row="5" Grid.Column="1" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="от" VerticalAlignment="Center" FontSize="12.5"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,6,0"/>
+                            <TextBox x:Name="MinLengthBox" Width="90" Style="{StaticResource InputTextBox}"/>
+                            <TextBlock Text="до" VerticalAlignment="Center" FontSize="12.5"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="12,0,6,0"/>
+                            <TextBox x:Name="MaxLengthBox" Width="90" Style="{StaticResource InputTextBox}"/>
+                            <TextBlock Text="символов" VerticalAlignment="Center" FontSize="12.5"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="8,0,0,0"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource EditorHint}"
+                                   Text="Пустое поле — ограничение не применяется. Учитываются символы после обрезки пробелов по краям."/>
+                    </StackPanel>
+
+                    <!-- Диапазон -->
+                    <TextBlock Grid.Row="6" Grid.Column="0" Text="Диапазон значений" Style="{StaticResource EditorLabel}"/>
+                    <StackPanel Grid.Row="6" Grid.Column="1" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="от" VerticalAlignment="Center" FontSize="12.5"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,0,6,0"/>
+                            <TextBox x:Name="MinValueBox" Width="120" Style="{StaticResource InputTextBox}"/>
+                            <TextBlock Text="до" VerticalAlignment="Center" FontSize="12.5"
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="12,0,6,0"/>
+                            <TextBox x:Name="MaxValueBox" Width="120" Style="{StaticResource InputTextBox}"/>
+                        </StackPanel>
+                        <TextBlock Style="{StaticResource EditorHint}"
+                                   Text="Для типов «целое число» и «число (decimal)». Пустое поле — без ограничения."/>
+                    </StackPanel>
+
+                    <!-- Шаблон -->
+                    <TextBlock Grid.Row="7" Grid.Column="0" Text="Шаблон (regex)" Style="{StaticResource EditorLabel}"/>
+                    <StackPanel Grid.Row="7" Grid.Column="1" Margin="0,0,0,10">
+                        <TextBox x:Name="PatternBox" Style="{StaticResource InputTextBox}" MaxLength="500"/>
+                        <TextBlock Style="{StaticResource EditorHint}"
+                                   Text="Необязательно. Например: ^(Приход|Расход|Возврат прихода)$ — значение целиком должно подходить под шаблон."/>
+                    </StackPanel>
+
+                    <!-- Комментарий -->
+                    <TextBlock Grid.Row="8" Grid.Column="0" Text="Комментарий" Style="{StaticResource EditorLabel}"/>
+                    <TextBox Grid.Row="8" Grid.Column="1" x:Name="CommentBox" Style="{StaticResource InputTextBox}" MaxLength="500"/>
+                </Grid>
+            </Border>
+
+            <!-- Ошибки ввода -->
+            <Border x:Name="ErrorPanel" Background="{StaticResource DangerSoftBrush}" BorderBrush="{StaticResource DangerBorderBrush}"
+                    BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,12,0,0" Visibility="Collapsed">
+                <TextBlock x:Name="ErrorText" FontSize="12.5" Foreground="#7F1D1D" TextWrapping="Wrap"/>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,14,0,0">
+                <Button Style="{StaticResource SecondaryButton}" Content="Отмена" IsCancel="True" MinWidth="110"/>
+                <Button Style="{StaticResource PrimaryButton}" Content="Сохранить" IsDefault="True" MinWidth="130"
+                        Margin="8,0,0,0" Click="Save_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

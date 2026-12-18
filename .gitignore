@@ -1,0 +1,13 @@
+# Сборка .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+.idea/
+
+# Локальные БД и демо-файлы
+*.db
+*.db-shm
+*.db-wal

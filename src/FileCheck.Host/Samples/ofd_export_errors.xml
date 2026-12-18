@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Receipts source="ОФД «Такском»">
+  <Receipt Fd="" Fpd="123" Fn="7380440500334455" KktRegNumber="0002234567890456" Inn="7812345678">
+    <Buyer>ООО «ТехноСервис»</Buyer>
+    <DateTime>не дата</DateTime>
+    <Operation>Приход</Operation>
+    <Total>0</Total>
+    <Cash>0.00</Cash>
+    <Electronic>0.00</Electronic>
+    <Vat>0.00</Vat>
+    <TaxSystem>ОСН</TaxSystem>
+  </Receipt>
+  <Receipt>
+    <Fd>52012</Fd>
+    <Fpd>1020304062</Fpd>
+    <Fn>7380440500334455</Fn>
+    <KktRegNumber>0002234567890456</KktRegNumber>
+    <!-- ИНН отсутствует: должно сработать FIELD_MISSING -->
+    <Buyer>ООО «ТехноСервис»</Buyer>
+    <DateTime>2026-12-14T16:40:00</DateTime>
+    <Operation>Продажа</Operation>
+    <Total>999.90</Total>
+    <Cash>999.90</Cash>
+    <Electronic>0.00</Electronic>
+    <Vat>-5.00</Vat>
+    <TaxSystem>УСН доход</TaxSystem>
+  </Receipt>
+  <Receipt Fd="52013" Fpd="1020304063" Fn="7380440500334455" KktRegNumber="0002234567890456" Inn="7812345678">
+    <Buyer>ООО «ТехноСервис»</Buyer>
+    <DateTime>2026-12-15T12:00:00</DateTime>
+    <Operation>Возврат прихода</Operation>
+    <Total>2450.00</Total>
+    <Cash>0.00</Cash>
+    <Electronic>2450.00</Electronic>
+    <Vat>408.33</Vat>
+    <TaxSystem>ОСН</TaxSystem>
+  </Receipt>
+</Receipts>

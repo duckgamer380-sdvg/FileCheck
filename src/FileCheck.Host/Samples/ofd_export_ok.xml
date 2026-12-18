@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Receipts source="ОФД «Такском»" periodFrom="2026-12-01" periodTo="2026-12-15">
+  <Receipt Fd="52001" Fpd="1020304051" Fn="7380440500334455" KktRegNumber="0002234567890456" Inn="7812345678">
+    <Buyer>ООО «ТехноСервис»</Buyer>
+    <DateTime>2026-12-13T10:05:00</DateTime>
+    <Operation>Приход</Operation>
+    <Requisites>
+      <Total>2450.00</Total>
+      <Cash>0.00</Cash>
+      <Electronic>2450.00</Electronic>
+      <Vat>408.33</Vat>
+    </Requisites>
+    <TaxSystem>ОСН</TaxSystem>
+  </Receipt>
+  <Receipt Fd="52002" Fpd="1020304052" Fn="7380440500334455" KktRegNumber="0002234567890456" Inn="781234567890">
+    <Buyer><Name>ИП Петров</Name></Buyer>
+    <DateTime>2026-12-14 16:40:10</DateTime>
+    <Operation>Возврат прихода</Operation>
+    <Total>875.50</Total>
+    <Cash>875.50</Cash>
+    <Electronic>0.00</Electronic>
+    <Vat>145.92</Vat>
+    <TaxSystem>УСН доход</TaxSystem>
+  </Receipt>
+  <Receipt Fd="52003" Fpd="1020304053" Fn="7380440500998877" KktRegNumber="0002234567890999" Inn="7812345678">
+    <Buyer>ООО «ТехноСервис»</Buyer>
+    <DateTime>2026-12-15T09:30:00</DateTime>
+    <Operation>Расход</Operation>
+    <Total>12000.00</Total>
+    <Cash>2000.00</Cash>
+    <Electronic>10000.00</Electronic>
+    <Vat>2000.00</Vat>
+    <TaxSystem>ОСН</TaxSystem>
+  </Receipt>
+</Receipts>
